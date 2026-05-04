@@ -5,6 +5,7 @@ import type { User, AppConfig } from '../../types'
 import PageHeader from '../../components/PageHeader'
 import { Plus, Pencil } from '../../components/Icons'
 import { useAuth } from '../../context/AuthContext'
+import ActivityLogs from './ActivityLogs'
 
 function ConfigPanel() {
   const [config, setConfig] = useState<Partial<AppConfig>>({})
@@ -181,18 +182,20 @@ function UsersPanel() {
 }
 
 export default function Settings() {
-  const [tab, setTab] = useState<'config' | 'users'>('config')
+  const [tab, setTab] = useState<'config' | 'users' | 'activity'>('config')
   return (
     <div>
       <PageHeader title="Settings" subtitle="Configure system settings and manage users" />
-      <div className="flex gap-2 mb-6">
-        {(['config', 'users'] as const).map(t => (
+      <div className="flex gap-2 mb-6 flex-wrap">
+        {(['config', 'users', 'activity'] as const).map(t => (
           <button key={t} onClick={() => setTab(t)} className={`px-4 py-2 rounded-lg text-sm font-medium capitalize transition-colors ${tab === t ? 'bg-primary-600 text-white' : 'bg-white border border-gray-200 text-gray-600 hover:bg-gray-50'}`}>
-            {t === 'config' ? 'Configuration' : 'User Management'}
+            {t === 'config' ? 'Configuration' : t === 'users' ? 'User Management' : 'Activity Logs'}
           </button>
         ))}
       </div>
-      {tab === 'config' ? <ConfigPanel /> : <UsersPanel />}
+      {tab === 'config' && <ConfigPanel />}
+      {tab === 'users' && <UsersPanel />}
+      {tab === 'activity' && <ActivityLogs />}
     </div>
   )
 }
